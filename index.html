@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎓 Junior Notes Hub - Free College Notes For MSC CSS</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            animation: fadeIn 1s ease-in;
+        }
+        .header h1 { font-size: 3em; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+        .header p { font-size: 1.3em; opacity: 0.9; }
+        
+        .search-box {
+            max-width: 500px;
+            margin: 0 auto 30px;
+            display: block;
+        }
+        .search-box input {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 50px;
+            outline: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .notes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+        }
+        
+        .note-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            animation: slideUp 0.8s ease forwards;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+        .note-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .note-card h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.4em;
+        }
+        .note-card p { color: #666; margin-bottom: 20px; }
+        
+        .download-btn {
+            display: inline-block;
+            background: linear-gradient(45deg, #4CAF50, #45a049);
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        .download-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(76,175,80,0.4);
+        }
+        
+        .semester-filter {
+            text-align: center;
+            margin: 30px 0;
+        }
+        .filter-btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 2px solid white;
+            padding: 10px 20px;
+            margin: 0 10px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .filter-btn.active, .filter-btn:hover {
+            background: white;
+            color: #667eea;
+        }
+        
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 { font-size: 2em; }
+            .notes-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎓 Junior Notes Hub</h1>
+            <p>Free Notes for College Juniors | Sem 1-4</p>
+        </div>
+        
+        <input type="text" class="search-box" placeholder="🔍 Search notes (DSA, OS, DBMS...)">
+        
+        <div class="semester-filter">
+            <button class="filter-btn active" data-sem="all">All Semesters</button>
+            <button class="filter-btn" data-sem="1">Sem 1</button>
+            <button class="filter-btn" data-sem="2">Sem 2</button>
+            <button class="filter-btn" data-sem="3">Sem 3</button>
+            <button class="filter-btn" data-sem="4">Sem 4</button>
+        </div>
+        
+        <div class="notes-grid" id="notesGrid">
+            <!-- YE NOTES YAHAN ADD KARO -->
+            <div class="note-card" data-sem="1" data-tags="c,programming">
+                <h3>👨‍💻 C Programming Complete Notes</h3>
+                <p>50+ pages with examples, programs & theory</p>
+                <a href="#" class="download-btn" download>📥 Download PDF</a>
+            </div>
+            
+            <div class="note-card" data-sem="1" data-tags="maths">
+                <h3>📐 Engineering Maths Sem 1</h3>
+                <p>Full syllabus + previous year questions</p>
+                <a href="#" class="download-btn" download>📥 Download PDF</a>
+            </div>
+            
+            <div class="note-card" data-sem="2" data-tags="cpp">
+                <h3>⚡ C++ Programming</h3>
+                <p>OOP concepts, STL, File handling</p>
+                <a href="#" class="download-btn" download>📥 Download PDF</a>
+            </div>
+            
+            <div class="note-card" data-sem="3" data-tags="dsa">
+                <h3>🔗 Data Structures & Algorithms</h3>
+                <p>Arrays, LinkedList, Trees, Sorting (200+ pages)</p>
+                <a href="#" class="download-btn" download>📥 Download PDF</a>
+            </div>
+            
+            <div class="note-card" data-sem="3" data-tags="os">
+                <h3>💻 Operating Systems</h3>
+                <p>Process, Memory, Deadlock, Scheduling</p>
+                <a href="#" class="download-btn" download>📥 Download PDF</a>
+            </div>
+            
+            <div class="note-card" data-sem="4" data-tags="dbms">
+                <h3>🗄️ Database Management System</h3>
+                <p>SQL, Normalization, ER Diagrams</p>
+                <a href="#" class="download-btn" download>📥 Download PDF</a>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 50px; color: white; opacity: 0.8;">
+            <p>✨ Made with ❤️ for Juniors | Update karte rahenge!</p>
+        </div>
+    </div>
+    <!-- Developer Section -->
+<div style="
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    margin-top: 50px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    text-align: center;
+">
+
+    <h2 style="
+        color:#667eea;
+        margin-bottom:20px;
+        font-size: 2em;
+    ">
+        👨‍💻 PROJECT INFORMATION
+    </h2>
+
+    <p style="font-size:1.2em; margin-bottom:10px;">
+        <strong>StudentName:</strong> Sameer Baghel
+    </p>
+
+    <p style="font-size:1.1em; margin-bottom:10px;">
+        <strong>Gmail:</strong> baghelsameer345@gmail.com
+    </p>
+
+    <p style="font-size:1.1em; margin-bottom:10px;">
+        🎓 This Is My Project For
+     Masters Of Computer Science In
+      Okiya Devi College
+    </p>
+
+    <p style="font-size:1.1em; color:#555;">
+        📚 Guided By SANTOSH KUMAR SAHU (Principal sir)
+    </p>
+
+</div>
+
+    <script>
+        // Search functionality
+        const searchBox = document.querySelector('.search-box');
+        const notes = document.querySelectorAll('.note-card');
+        
+        searchBox.addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase();
+            notes.forEach(note => {
+                const tags = note.dataset.tags;
+                const title = note.querySelector('h3').textContent.toLowerCase();
+                if (title.includes(query) || tags.includes(query)) {
+                    note.style.display = 'block';
+                } else {
+                    note.style.display = 'none';
+                }
+            });
+        });
+        
+        // Filter functionality
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                const sem = btn.dataset.sem;
+                notes.forEach(note => {
+                    if (sem === 'all' || note.dataset.sem === sem) {
+                        note.style.display = 'block';
+                    } else {
+                        note.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+        // Animate cards on load
+        window.addEventListener('load', () => {
+            document.querySelectorAll('.note-card').forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+            });
+        });
+    </script>
+</body>
+</html>
